@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="An NLP-powered email spam detector that helps identify suspicious messages.">
+  <title>MailGuard — Email Spam Detector</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--surface:#121a2e;--surface2:#17223a;--text:#edf3ff;--muted:#9eacc6;--line:rgba(164,184,220,.16);--brand:#7c9cff;--brand2:#9c7cff;--good:#39d6a0;--bad:#ff7185;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    [data-theme="light"]{color-scheme:light;--bg:#f3f6fc;--surface:#fff;--surface2:#f5f7ff;--text:#17213a;--muted:#64718b;--line:rgba(49,67,105,.14);--brand:#496de0;--brand2:#8057d8;--good:#07865f;--bad:#d93654;--shadow:0 22px 60px rgba(37,53,91,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(92,119,255,.16),transparent 34%),radial-gradient(ellipse at 90% 20%,rgba(156,124,255,.12),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;transition:background .25s,color .25s}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.03em}.brand-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;box-shadow:0 8px 22px #647cff44}.nav-right{display:flex;align-items:center;gap:22px}.nav-links{display:flex;gap:22px;color:var(--muted);font-size:.9rem}.nav-links a:hover{color:var(--text)}.theme-btn,.sample-btn,.clear-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer;font:inherit}.theme-btn{display:flex;align-items:center;gap:8px;font-size:.88rem}.hero{padding:76px 0 48px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:30px;color:var(--muted);font-size:.82rem}.dot{width:8px;height:8px;background:var(--good);border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 15%,transparent)}h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.08;letter-spacing:-.065em;margin:23px 0 18px}.gradient{background:linear-gradient(100deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.08rem}.main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:22px;align-items:start;padding:16px 0 66px}.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.checker{padding:26px}.card-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.025em}.sub{color:var(--muted);font-size:.9rem;margin:0}.tag{font-size:.75rem;color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);padding:5px 10px;border-radius:20px;white-space:nowrap}.label{font-size:.88rem;font-weight:650;display:block;margin:20px 0 9px}.textarea-wrap{position:relative}textarea{display:block;width:100%;min-height:220px;resize:vertical;padding:17px 17px 42px;border:1px solid var(--line);border-radius:15px;background:var(--surface2);color:var(--text);font:inherit;outline:none;transition:border .2s,box-shadow .2s}textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 15%,transparent)}textarea::placeholder{color:var(--muted)}.count{position:absolute;right:14px;bottom:10px;color:var(--muted);font-size:.76rem}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.primary{border:0;border-radius:12px;padding:12px 20px;background:linear-gradient(100deg,var(--brand),var(--brand2));color:#fff;font-weight:750;font-size:.94rem;cursor:pointer;box-shadow:0 10px 24px color-mix(in srgb,var(--brand) 22%,transparent);transition:transform .2s,opacity .2s}.primary:hover{transform:translateY(-1px)}.primary:disabled{opacity:.6;cursor:wait;transform:none}.sample-btn,.clear-btn{font-size:.88rem}.result{display:none;margin-top:20px;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}.result.show{display:block}.result-top{display:flex;align-items:center;gap:12px}.result-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font-size:1.2rem}.result.spam .result-icon{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.result.ham .result-icon{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}.result h3{margin:0;font-size:1rem}.result p{margin:3px 0 0;color:var(--muted);font-size:.85rem}.result-note{font-size:.82rem;color:var(--muted);margin:12px 0 0}.side{padding:24px}.side h2{margin-bottom:15px}.feature{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.feature-icon{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);font-size:1.05rem}.feature strong{display:block;font-size:.9rem}.feature p{margin:3px 0 0;color:var(--muted);font-size:.82rem}.section{padding:35px 0 68px}.section-title{text-align:center;margin-bottom:28px}.section-title h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.045em;margin:0 0 8px}.section-title p{color:var(--muted);margin:0}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.info-card{padding:23px}.info-card .big{font-size:1.5rem;margin-bottom:12px}.info-card h3{margin:0 0 7px;font-size:1rem}.info-card p{margin:0;color:var(--muted);font-size:.88rem}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.number{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--brand) 17%,transparent);color:var(--brand);font-weight:800;margin-bottom:13px}.step h3{font-size:.98rem;margin:0 0 6px}.step p{font-size:.86rem;color:var(--muted);margin:0}.notice{margin:0 auto 70px;padding:20px 23px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--muted);font-size:.87rem}.notice strong{color:var(--text)}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.82rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.85rem;transition:.25s;z-index:5}.toast.visible{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.main-grid{grid-template-columns:1fr}.side{order:2}.nav-links{display:none}.hero{padding-top:58px}.info-grid,.how{grid-template-columns:1fr}.checker{padding:20px}.wrap{width:min(100% - 28px,1120px)}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="MailGuard home"><span class="brand-icon">✉</span><span>MailGuard<span class="gradient">.</span></span></a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Main navigation"><a href="#detector">Detector</a><a href="#features">Features</a><a href="#how-it-works">How it works</a></nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme"><span id="themeIcon">☀</span><span id="themeText">Light mode</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div class="eyebrow"><span class="dot"></span> Natural Language Processing · Email security</div>
+      <h1>Know what’s in your inbox.<br><span class="gradient">Stop spam before it starts.</span></h1>
+      <p class="hero-copy">MailGuard uses a machine-learning model to examine the language in an email and estimate whether the message is spam or a legitimate email. Paste a message below to try the detector.</p>
+    </section>
+
+    <section class="wrap main-grid" id="detector">
+      <div class="card checker">
+        <div class="card-heading"><div><h2>Try the spam detector</h2><p class="sub">Paste the email content you want to inspect.</p></div><span class="tag">● NLP powered</span></div>
+        <label class="label" for="emailText">Email message</label>
+        <div class="textarea-wrap"><textarea id="emailText" maxlength="20000" placeholder="Example: Congratulations! You have been selected to receive a special reward. Click here to claim your offer..." aria-describedby="charCount"></textarea><span class="count" id="charCount">0 / 20,000</span></div>
+        <div class="actions"><button class="primary" id="checkBtn" type="button">Analyse message&nbsp; →</button><button class="sample-btn" id="sampleBtn" type="button">Try sample</button><button class="clear-btn" id="clearBtn" type="button">Clear</button></div>
+        <div class="result" id="result" role="status" aria-live="polite"><div class="result-top"><span class="result-icon" id="resultIcon">✓</span><div><h3 id="resultTitle">Result</h3><p id="resultDescription"></p></div></div><p class="result-note" id="resultNote"></p></div>
+      </div>
+
+      <aside class="card side">
+        <h2>What MailGuard checks</h2>
+        <div class="feature"><span class="feature-icon">🔎</span><div><strong>Message language</strong><p>Looks at words, phrases and patterns found in the email text.</p></div></div>
+        <div class="feature"><span class="feature-icon">🧠</span><div><strong>Machine learning</strong><p>Uses the trained NLP model supplied with the project.</p></div></div>
+        <div class="feature"><span class="feature-icon">⚡</span><div><strong>Fast feedback</strong><p>Returns a prediction as soon as the server completes the analysis.</p></div></div>
+        <div class="feature"><span class="feature-icon">🛡️</span><div><strong>Privacy-minded demo</strong><p>Only the text you submit is sent to this app's prediction endpoint.</p></div></div>
+      </aside>
+    </section>
+
+    <section class="wrap section" id="features">
+      <div class="section-title"><h2>A clearer view of suspicious email</h2><p>Simple tools, understandable results, and a clean experience on every screen.</p></div>
+      <div class="info-grid">
+        <article class="card info-card"><div class="big">📨</div><h3>Spam detection</h3><p>Identify messages that may contain unsolicited promotions, suspicious requests, or misleading offers.</p></article>
+        <article class="card info-card"><div class="big">📬</div><h3>Legitimate email</h3><p>Recognise ordinary communication such as work updates, meeting notes, and personal correspondence.</p></article>
+        <article class="card info-card"><div class="big">📊</div><h3>Project demonstration</h3><p>Explore how text preprocessing and machine-learning classification can support an email filtering task.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how-it-works">
+      <div class="section-title"><h2>How it works</h2><p>Three straightforward steps from text to prediction.</p></div>
+      <div class="how">
+        <article class="step"><div class="number">01</div><h3>Paste an email</h3><p>Copy the message content into the text area. Avoid adding passwords or other sensitive information.</p></article>
+        <article class="step"><div class="number">02</div><h3>Run the analysis</h3><p>MailGuard sends the text to the Flask backend, where the saved model makes its prediction.</p></article>
+        <article class="step"><div class="number">03</div><h3>Review the result</h3><p>The app displays either Spam or Legitimate (Ham). Treat the prediction as guidance, not a guarantee.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap notice"><strong>Important:</strong> This is an educational NLP project, not a complete email security product. Machine-learning models can make mistakes. Do not click suspicious links or share confidential information just because a message is labelled legitimate.</section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> MailGuard · NLP Email Spam Detector</span><span>Built with HTML, CSS, JavaScript and Python Flask</span></div></footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const textArea = $('emailText');
+    const result = $('result');
+    const checkBtn = $('checkBtn');
+    const toast = $('toast');
+    const sampleText = 'Congratulations! You have been selected for an exclusive cash reward. Claim your prize now by visiting the link below. This limited-time offer expires today!';
+
+    $('year').textContent = new Date().getFullYear();
+    textArea.addEventListener('input', () => $('charCount').textContent = `${textArea.value.length.toLocaleString()} / 20,000`);
+
+    // Remember the visitor's theme preference on this device.
+    const savedTheme = localStorage.getItem('mailguard-theme');
+    if (savedTheme === 'light') setTheme('light');
+    $('themeToggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      $('themeIcon').textContent = theme === 'light' ? '☾' : '☀';
+      $('themeText').textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
+      localStorage.setItem('mailguard-theme', theme);
+    }
+
+    $('sampleBtn').addEventListener('click', () => { textArea.value = sampleText; textArea.dispatchEvent(new Event('input')); textArea.focus(); });
+    $('clearBtn').addEventListener('click', () => { textArea.value = ''; textArea.dispatchEvent(new Event('input')); result.className = 'result'; textArea.focus(); });
+    checkBtn.addEventListener('click', analyseMessage);
+    textArea.addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') analyseMessage(); });
+
+    async function analyseMessage() {
+      const text = textArea.value.trim();
+      if (!text) { showToast('Please paste an email message first.'); textArea.focus(); return; }
+      checkBtn.disabled = true;
+      checkBtn.textContent = 'Analysing…';
+      result.className = 'result show';
+      $('resultIcon').textContent = '…';
+      $('resultTitle').textContent = 'Analysing your message';
+      $('resultDescription').textContent = 'Please wait while the model checks the text.';
+      $('resultNote').textContent = '';
+      try {
+        const response = await fetch('/predict', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text}) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'The prediction service is not available.');
+        const isSpam = data.label === 'spam';
+        result.className = `result show ${isSpam ? 'spam' : 'ham'}`;
+        $('resultIcon').textContent = isSpam ? '!' : '✓';
+        $('resultTitle').textContent = isSpam ? 'Potential spam detected' : 'Likely legitimate email';
+        $('resultDescription').textContent = isSpam ? 'The model classified this message as SPAM.' : 'The model classified this message as LEGITIMATE (HAM).';
+        $('resultNote').textContent = `Model: ${data.model || 'Trained NLP model'}. This is a prediction and may not always be correct.`;
+      } catch (error) {
+        result.className = 'result show';
+        $('resultIcon').textContent = 'i';
+        $('resultTitle').textContent = 'Unable to complete prediction';
+        $('resultDescription').textContent = error.message;
+        $('resultNote').textContent = 'Check that app.py is running and that the trained model and predict.py are in the project folder.';
+      } finally {
+        checkBtn.disabled = false;
+        checkBtn.innerHTML = 'Analyse message&nbsp; →';
+      }
+    }
+    let toastTimer;
+    function showToast(message) { toast.textContent = message; toast.classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('visible'), 2500); }
+  </script>
+</body>
+</html>

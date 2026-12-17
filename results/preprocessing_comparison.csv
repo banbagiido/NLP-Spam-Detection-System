@@ -1,0 +1,4 @@
+Preprocessing,Val_F1_spam
+unigrams,0.9834179357021997
+unigrams + bigrams,0.9867392043522611
+"unigrams, stopwords removed (negation kept)",0.9837177747625508

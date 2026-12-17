@@ -1,0 +1,6 @@
+Example,Error_Type,Anonymized_Description,Observed_Pattern
+1,False negative,Automated mailing-list subscription notice,Administrative wording resembles a legitimate system notification.
+2,False positive,Business correspondence about a software licence,Commercial vocabulary overlaps with promotional language.
+3,False positive,Very short financial newsletter subject,The message provides little context for classification.
+4,False negative,Spam promotion containing JavaScript/code,Unusual formatting and code may not match common spam patterns.
+5,False positive,Personal correspondence about a boat sale,Sales and product vocabulary can resemble marketing.

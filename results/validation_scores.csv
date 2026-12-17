@@ -1,0 +1,6 @@
+Approach,Settings,Val_F1_spam
+Baseline: majority class,-,0.0
+A: TF-IDF + Naive Bayes,{'alpha': 0.1},0.9863013698630136
+B: TF-IDF + Logistic Regression,"{'C': 10, 'class_weight': None}",0.9900990099009901
+C: TF-IDF + Linear SVM,{'C': 1},0.9911019849418207
+D: Avg Word2Vec + Random Forest,"100 trees, 100-dim vectors",0.975110808046369

@@ -1,0 +1,35 @@
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Raw and processed datasets
+dataset/raw/*
+!dataset/raw/.gitkeep
+
+dataset/processed/*
+!dataset/processed/.gitkeep
+
+# Sensitive email error examples
+results/errors.csv
+
+# Generated prediction outputs
+results/test_predictions.csv
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
